@@ -3,29 +3,7 @@ return {
     "folke/tokyonight.nvim",
     lazy = false,
     priority = 1000,
-    opts = {
-      style = "night",
-      styles = { sidebars = "dark", floats = "dark" },
-      -- Pure black UI: every background is #000000; only cursorline,
-      -- selection and borders keep subtle grays so they stay visible.
-      on_colors = function(c)
-        local black = "#000000"
-        c.bg = black
-        c.bg_dark = black
-        c.bg_dark1 = black
-        c.bg_float = black
-        c.bg_popup = black
-        c.bg_sidebar = black
-        c.bg_statusline = black
-        c.bg_highlight = "#121212" -- cursorline
-        c.bg_visual = "#283457" -- selection
-        c.border = "#3b4261"
-      end,
-      on_highlights = function(hl, c)
-        hl.FloatBorder = { fg = c.border, bg = c.bg_float }
-        hl.WinSeparator = { fg = c.border, bold = true }
-      end,
-    },
+    opts = { style = "night", styles = { sidebars = "transparent", floats = "transparent" } },
     config = function(_, opts)
       require("tokyonight").setup(opts)
       vim.cmd.colorscheme("tokyonight")
@@ -93,7 +71,6 @@ return {
       spec = {
         { "<leader>b", group = "buffer" },
         { "<leader>c", group = "code" },
-        { "<leader>d", group = "debug" },
         { "<leader>f", group = "file/find" },
         { "<leader>g", group = "git" },
         { "<leader>gh", group = "hunks" },

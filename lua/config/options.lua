@@ -63,17 +63,6 @@ opt.timeoutlen = 300
 opt.mouse = "a"
 opt.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }
 
--- Windows WSL: use the Windows clipboard (from :h clipboard-wsl) unless win32yank is installed
-if vim.fn.has("wsl") == 1 and vim.fn.executable("win32yank.exe") == 0 then
-  local paste = 'powershell.exe -NoLogo -NoProfile -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))'
-  vim.g.clipboard = {
-    name = "WslClipboard",
-    copy = { ["+"] = "clip.exe", ["*"] = "clip.exe" },
-    paste = { ["+"] = paste, ["*"] = paste },
-    cache_enabled = 0,
-  }
-end
-
 -- Clipboard is set after startup: querying the clipboard provider is slow
 vim.schedule(function()
   opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus"

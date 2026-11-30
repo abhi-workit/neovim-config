@@ -30,11 +30,6 @@ return {
       local missing = vim.tbl_filter(function(l) return not installed[l] end, ensure)
       if #missing > 0 then ts.install(missing) end
 
-      -- Blocking install of every parser above (used for headless setup, see docs/installation.md)
-      vim.api.nvim_create_user_command("TSInstallConfigured", function()
-        ts.install(ensure):wait(1800000)
-      end, { desc = "Install all configured treesitter parsers and wait" })
-
       local available ---@type table<string, boolean>?
       vim.api.nvim_create_autocmd("FileType", {
         group = vim.api.nvim_create_augroup("user_treesitter", { clear = true }),
