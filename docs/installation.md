@@ -145,17 +145,17 @@ for d in ~/.config/nvim ~/.local/share/nvim ~/.local/state/nvim ~/.cache/nvim; d
 done
 ```
 
-Clone (replace `REPO_URL` with this repository's URL):
+Clone:
 
 ```sh
-git clone REPO_URL ~/.config/nvim
+git clone https://github.com/abhi-workit/neovim-config.git ~/.config/nvim
 ```
 
 **Alternative: keep your current setup.** Install this one under a different name and start it with
 `NVIM_APPNAME`:
 
 ```sh
-git clone REPO_URL ~/.config/nvim-new
+git clone https://github.com/abhi-workit/neovim-config.git ~/.config/nvim-new
 NVIM_APPNAME=nvim-new nvim
 # optional: alias v='NVIM_APPNAME=nvim-new nvim'
 ```

@@ -35,13 +35,13 @@ formatting, linting, debugging, git, and fuzzy finding, and starts in about 20â€
 sudo dnf install neovim git gcc make curl unzip tar tree-sitter-cli ripgrep fd-find nodejs npm python3 wl-clipboard lazygit
 ```
 
-**2. Back up any existing config, then clone this one.** Replace `REPO_URL` with this repository's URL.
+**2. Back up any existing config, then clone this one.**
 
 ```sh
 for d in ~/.config/nvim ~/.local/share/nvim ~/.local/state/nvim ~/.cache/nvim; do
   [ -e "$d" ] && mv "$d" "$d.bak.$(date +%Y%m%d)"
 done
-git clone REPO_URL ~/.config/nvim
+git clone https://github.com/abhi-workit/neovim-config.git ~/.config/nvim
 ```
 
 **3. Start Neovim and let it finish installing.**
