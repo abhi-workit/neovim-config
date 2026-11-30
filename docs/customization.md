@@ -124,6 +124,20 @@ The theme is [tokyonight](https://github.com/folke/tokyonight.nvim) in `lua/plug
 opts = { style = "moon" },
 ```
 
+The theme is **light**: a pure white background (`on_colors` sets every background to `#ffffff`) with
+**black interface text**. The start screen, statusline, explorer, finder, popups, menus, icons, borders and line
+numbers are black on white. The statusline mode block, selected text and search matches are white on black.
+The only grays are the faint indent guides and the current-line and menu-selection bars. Code keeps tokyonight's
+light ("day") syntax colors.
+
+This is done by `apply_ui_colors()` in `lua/plugins/ui.lua`, which runs after the theme loads and after each
+plugin loads:
+
+- add or remove plugin prefixes in `ui_prefixes`, or Neovim groups in `ui_groups`, to change what counts as interface
+- adjust the grays with `GUIDE`, `CURSORLINE` and `MENU_SEL`
+- to go back to tokyonight's dark theme: set `style = "night"`, remove `on_colors`, `vim.o.background = "light"`
+  and the two `vim.api.nvim_create_autocmd` calls, load `"tokyonight"`, and set the lualine `theme` back to `"auto"`
+
 To try other installed themes, press `Space uC`. To switch to a different theme plugin, replace the
 tokyonight spec:
 

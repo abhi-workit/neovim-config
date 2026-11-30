@@ -16,7 +16,7 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
   spec = { { import = "plugins" } },
   defaults = { lazy = true, version = false }, -- everything lazy unless stated
-  install = { colorscheme = { "tokyonight", "habamax" } },
+  install = { colorscheme = { "tokyonight-day", "default" } },
   rocks = { enabled = false }, -- no plugin here needs luarocks
   checker = { enabled = true, notify = false }, -- check for updates quietly
   change_detection = { notify = false },
