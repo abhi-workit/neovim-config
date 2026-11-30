@@ -131,8 +131,12 @@ if has("go") then servers.sqls = {} end
 if has("php") then servers.intelephense = {} end
 
 -- Formatters / linters installed through mason (used by conform & nvim-lint)
-local tools = { "stylua", "prettierd", "shfmt", "shellcheck", "hadolint", "actionlint", "tflint" }
-if has("go") then vim.list_extend(tools, { "goimports", "gofumpt" }) end
+local tools = {
+  "stylua", "prettierd", "shfmt", "shellcheck", "hadolint", "actionlint", "tflint",
+  -- debug adapters (lua/plugins/dap.lua)
+  "js-debug-adapter", "debugpy", "codelldb", "bash-debug-adapter",
+}
+if has("go") then vim.list_extend(tools, { "goimports", "gofumpt", "delve" }) end
 
 return {
   {
