@@ -1,0 +1,2 @@
+# keep lazy-lock.json committed so plugin versions are reproducible
+*.log
